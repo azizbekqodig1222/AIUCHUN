@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI WORLD | Next-Gen Neural Workspace</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="ambient-glow glow-1"></div>
+    <div class="ambient-glow glow-2"></div>
+
+    <div class="app-container">
+        <!-- Mobile Header -->
+        <header class="mobile-header">
+            <div class="brand">
+                <span class="brand-icon">◈</span>
+                <span class="brand-text">AI WORLD</span>
+            </div>
+            <button id="mobileMenuBtn" class="icon-btn" aria-label="Toggle Menu">☰</button>
+        </header>
+
+        <!-- Sidebar Navigation -->
+        <aside id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <div class="brand">
+                    <span class="brand-icon">◈</span>
+                    <span class="brand-text">AI WORLD</span>
+                </div>
+                <button id="closeSidebarBtn" class="icon-btn mobile-only">✕</button>
+            </div>
+
+            <div class="mode-indicator">
+                <span class="pulse-dot"></span>
+                <span>Mode: <strong>Simulated Sandbox</strong></span>
+            </div>
+
+            <nav class="nav-menu">
+                <button class="nav-item active" data-tab="dashboard">
+                    <span class="nav-icon">⬡</span> Dashboard
+                </button>
+                <button class="nav-item" data-tab="chat">
+                    <span class="nav-icon">💬</span> Neural Chat
+                </button>
+                <button class="nav-item" data-tab="prompts">
+                    <span class="nav-icon">📚</span> Prompt Vault <span class="badge">105+</span>
+                </button>
+                <button class="nav-item" data-tab="text-gen">
+                    <span class="nav-icon">✍️</span> Text Studio
+                </button>
+                <button class="nav-item" data-tab="code-gen">
+                    <span class="nav-icon">⚡</span> Code Forge
+                </button>
+                <button class="nav-item" data-tab="image-gen">
+                    <span class="nav-icon">🎨</span> Vision Synth
+                </button>
+            </nav>
+
+            <!-- Chat History Section -->
+            <div class="history-section">
+                <div class="history-header">
+                    <span>CHAT SESSIONS</span>
+                    <button id="newChatBtn" class="small-btn" title="New Session">+ New</button>
+                </div>
+                <div id="chatHistoryList" class="history-list">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+                <button id="apiSettingsBtn" class="settings-btn">
+                    <span>⚙️</span> API & Backend Config
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="main-content">
+            <!-- Transparency Banner -->
+            <div class="transparency-banner">
+                <span class="info-badge">SANDBOX NOTICE</span>
+                <p id="systemStatusText">Running in <strong>Frontend Simulation Mode</strong>. Responses are deterministic/simulated demos. Configure a real endpoint in API Settings to connect live models.</p>
+            </div>
+
+            <!-- TAB 1: DASHBOARD -->
+            <section id="tab-dashboard" class="tab-view active">
+                <div class="view-header">
+                    <h1>Welcome to <span class="gradient-text">AI WORLD</span></h1>
+                    <p>Your unified command center for prompt engineering, simulated synthesis, and API orchestration.</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-label">Saved Chat Sessions</div>
+                        <div class="stat-value" id="statSessions">0</div>
+                        <div class="stat-sub">Stored in LocalStorage</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Prompts Available</div>
+                        <div class="stat-value" id="statPrompts">105</div>
+                        <div class="stat-sub">Across 6 Categories</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Simulated Generations</div>
+                        <div class="stat-value" id="statGenerations">0</div>
+                        <div class="stat-sub">Local session telemetry</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Backend Status</div>
+                        <div class="stat-value status-sim" id="statBackend">SIMULATED</div>
+                        <div class="stat-sub">No external API keys active</div>
+                    </div>
+                </div>
+
+                <h2 class="section-title">Quick Launch Studios</h2>
+                <div class="quick-grid">
+                    <div class="action-card" onclick="switchTab('chat')">
+                        <div class="card-icon">💬</div>
+                        <h3>Neural Chat Interface</h3>
+                        <p>Multi-turn conversational interface with persistent LocalStorage history and simulated streaming.</p>
+                    </div>
+                    <div class="action-card" onclick="switchTab('prompts')">
+                        <div class="card-icon">📚</div>
+                        <h3>105+ Prompt Vault</h3>
+                        <p>Searchable, categorized library of high-leverage prompts. One-click copy or inject into Chat.</p>
+                    </div>
+                    <div class="action-card" onclick="switchTab('code-gen')">
+                        <div class="card-icon">⚡</div>
+                        <h3>Code Forge Demo</h3>
+                        <p>Generate boilerplate algorithms, APIs, and UI components in multiple languages.</p>
+                    </div>
+                    <div class="action-card" onclick="switchTab('image-gen')">
+                        <div class="card-icon">🎨</div>
+                        <h3>Vision Synth Demo</h3>
+                        <p>Interactive prompt-to-canvas procedural artwork generator simulating diffusion pipelines.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 2: NEURAL CHAT -->
+            <section id="tab-chat" class="tab-view">
+                <div class="chat-container">
+                    <div class="chat-topbar">
+                        <div>
+                            <h2 id="currentChatTitle">New Neural Session</h2>
+                            <span class="model-tag">Engine: AI-World-Sim-v4 (Demo)</span>
+                        </div>
+                        <button id="clearChatBtn" class="secondary-btn">Clear History</button>
+                    </div>
+
+                    <div id="chatMessages" class="chat-messages">
+                        <!-- Messages populated via JS -->
+                    </div>
+
+                    <form id="chatForm" class="chat-input-area">
+                        <textarea id="chatInput" rows="1" placeholder="Send a message to the simulated AI assistant..." required></textarea>
+                        <button type="submit" class="primary-btn">Send ➔</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- TAB 3: PROMPT LIBRARY -->
+            <section id="tab-prompts" class="tab-view">
+                <div class="view-header">
+                    <h1>Prompt <span class="gradient-text">Vault</span></h1>
+                    <p>Browse 105+ curated prompts. Copy to clipboard or launch directly in Neural Chat.</p>
+                </div>
+
+                <div class="library-controls">
+                    <input type="text" id="promptSearch" class="search-input" placeholder="Search 105+ prompts by keyword, role, or task...">
+                    <div id="categoryFilters" class="category-pills">
+                        <button class="pill active" data-cat="All">All (105)</button>
+                        <button class="pill" data-cat="Coding">Coding</button>
+                        <button class="pill" data-cat="Writing">Writing</button>
+                        <button class="pill" data-cat="Business">Business</button>
+                        <button class="pill" data-cat="Marketing">Marketing</button>
+                        <button class="pill" data-cat="Art & Design">Art & Design</button>
+                        <button class="pill" data-cat="Productivity">Productivity</button>
+                    </div>
+                </div>
+
+                <div id="promptsGrid" class="prompts-grid">
+                    <!-- Populated via JS -->
+                </div>
+            </section>
+
+            <!-- TAB 4: TEXT GENERATOR DEMO -->
+            <section id="tab-text-gen" class="tab-view">
+                <div class="view-header">
+                    <h1>Text <span class="gradient-text">Studio</span> <span class="demo-pill">DEMO</span></h1>
+                    <p>Configure format, tone, and topic to preview structured copy generation.</p>
+                </div>
+
+                <div class="studio-layout">
+                    <div class="control-panel">
+                        <label>Content Format</label>
+                        <select id="textFormat">
+                            <option value="blog">Tech Blog Article</option>
+                            <option value="email">Executive Cold Email</option>
+                            <option value="product">SaaS Product Launch Copy</option>
+                            <option value="summary">Executive Briefing</option>
+                        </select>
+
+                        <label>Tone of Voice</label>
+                        <select id="textTone">
+                            <option value="visionary">Visionary & Futuristic</option>
+                            <option value="professional">Crisp & Professional</option>
+                            <option value="persuasive">High-Conversion Persuasive</option>
+                        </select>
+
+                        <label>Topic or Keywords</label>
+                        <input type="text" id="textTopic" placeholder="e.g., Quantum Cloud Computing" value="Autonomous AI Agents">
+
+                        <button id="generateTextBtn" class="primary-btn full-width">Synthesize Text (Demo)</button>
+                    </div>
+
+                    <div class="output-panel">
+                        <div class="output-header">
+                            <span>Generated Output</span>
+                            <button class="copy-btn" data-target="textOutput">Copy Text</button>
+                        </div>
+                        <div id="textOutput" class="output-box">Select parameters and click "Synthesize Text" to run the simulation.</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 5: CODE FORGE DEMO -->
+            <section id="tab-code-gen" class="tab-view">
+                <div class="view-header">
+                    <h1>Code <span class="gradient-text">Forge</span> <span class="demo-pill">DEMO</span></h1>
+                    <p>Generate clean boilerplate architectures and algorithms from preset patterns.</p>
+                </div>
+
+                <div class="studio-layout">
+                    <div class="control-panel">
+                        <label>Language</label>
+                        <select id="codeLang">
+                            <option value="javascript">JavaScript (ES6+)</option>
+                            <option value="python">Python 3.12</option>
+                            <option value="html">HTML / CSS Component</option>
+                            <option value="sql">SQL Schema & Query</option>
+                        </select>
+
+                        <label>Architecture Pattern</label>
+                        <select id="codeTask">
+                            <option value="api">REST API Fetch Wrapper with Retry</option>
+                            <option value="algo">Binary Search & Rate Limiter</option>
+                            <option value="ui">Glassmorphic Card Component</option>
+                            <option value="db">User & Analytics Relational Schema</option>
+                        </select>
+
+                        <button id="generateCodeBtn" class="primary-btn full-width">Generate Code (Demo)</button>
+                    </div>
+
+                    <div class="output-panel">
+                        <div class="output-header">
+                            <span id="codeFileLabel">snippet.js</span>
+                            <button class="copy-btn" data-target="codeOutput">Copy Code</button>
+                        </div>
+                        <pre><code id="codeOutput" class="code-box">// Ready to synthesize code snippet...</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 6: IMAGE GENERATION DEMO -->
+            <section id="tab-image-gen" class="tab-view">
+                <div class="view-header">
+                    <h1>Vision <span class="gradient-text">Synth</span> <span class="demo-pill">DEMO</span></h1>
+                    <p>Simulated diffusion pipeline rendering procedural generative art onto HTML5 Canvas.</p>
+                </div>
+
+                <div class="studio-layout">
+                    <div class="control-panel">
+                        <label>Visual Prompt</label>
+                        <textarea id="imagePrompt" rows="3" placeholder="Describe a scene...">Cyberpunk neon metropolis floating above a purple nebula, 8k resolution</textarea>
+
+                        <label>Aesthetic Preset</label>
+                        <select id="imageStyle">
+                            <option value="cyberpunk">Cyberpunk Neon (Purple/Blue)</option>
+                            <option value="nebula">Deep Space Nebula</option>
+                            <option value="matrix">Quantum Grid Geometry</option>
+                            <option value="aurora">Bioluminescent Aurora</option>
+                        </select>
+
+                        <button id="generateImageBtn" class="primary-btn full-width">Render Visual (Demo)</button>
+                    </div>
+
+                    <div class="output-panel center-canvas">
+                        <div class="output-header full-width">
+                            <span>Procedural Canvas Output (512x512)</span>
+                            <button id="downloadImgBtn" class="copy-btn">Download PNG</button>
+                        </div>
+                        <div class="canvas-wrapper">
+                            <canvas id="synthCanvas" width="512" height="512"></canvas>
+                            <div id="canvasOverlay" class="canvas-overlay hidden">Denoising Latent Space...</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- API Configuration Modal -->
+    <div id="apiModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Backend & API Configuration</h3>
+                <button id="closeModalBtn" class="icon-btn">✕</button>
+            </div>
+            <p class="modal-desc">
+                <strong>Transparency Notice:</strong> By default, AI WORLD operates 100% client-side using simulated demo engines. To connect a real LLM backend, provide an OpenAI-compatible endpoint below (stored locally in your browser).
+            </p>
+            <label>Execution Mode</label>
+            <select id="backendModeSelect">
+                <option value="simulated">Simulated Demo Mode (No API Key Required)</option>
+                <option value="custom">Custom OpenAI-Compatible Endpoint (BYOK)</option>
+            </select>
+
+            <div id="customApiFields" class="hidden">
+                <label>API Endpoint URL</label>
+                <input type="text" id="apiEndpointInput" placeholder="https://api.openai.com/v1/chat/completions">
+                <label>Model Name</label>
+                <input type="text" id="apiModelInput" placeholder="gpt-4o-mini">
+                <label>API Key (Stored in LocalStorage only)</label>
+                <input type="password" id="apiKeyInput" placeholder="sk-...">
+            </div>
+
+            <div class="modal-actions">
+                <button id="saveApiConfigBtn" class="primary-btn">Save Configuration</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast">Copied to clipboard!</div>
+
+    <script src="script.js"></script>
+</body>
+</html>
